@@ -1,0 +1,13 @@
+/* Conflicting styles removed to prefer common.css */
+
+  /* Responsividad */
+  @media (max-width: 768px) {
+    .formulario-contenedor {
+      padding: 1rem;
+      margin: 1rem;
+    }
+    
+    .main-content {
+      padding: 15px;
+    }
+  }

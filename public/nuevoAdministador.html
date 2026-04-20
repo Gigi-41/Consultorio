@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Registro y gestión de administradores para el Consultorio Psicológico"
+    />
+    <title>Registro de Admins | Consultorio Psicológico</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Favicon -->
+    <!-- CSS Personalizado -->
+    <link rel="stylesheet" href="./Frontend/common.css" />
+    <link rel="stylesheet" href="./Frontend/Ingresar_nuevoAdmin.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <!-- Spinner de carga -->
+    <div id="loadingSpinner" role="alert" aria-live="assertive" style="display: none;">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Cargando...</span>
+      </div>
+    </div>
+
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark mi-navbar shadow-sm">
+      <div class="container-fluid">
+        <a class="navbar-brand d-flex align-items-center" href="./Lista_de_espera.html">
+          <i class="fa-solid fa-brain"></i>
+          <span class="ms-2">Consultorio Psicológico</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto me-0">
+            <li class="nav-item">
+              <a class="nav-link" href="./Lista_de_espera.html">
+                <i class="bi bi-list-task me-1"></i>Lista de Espera
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="./reportes.html">
+                <i class="bi bi-file-text me-1"></i>Reportes
+              </a>
+            </li>
+            <li class="nav-item admin-only">
+              <a class="nav-link" href="./ingresar_pacientes.html">
+                <i class="bi bi-person-plus me-1"></i>Nuevo Paciente
+              </a>
+            </li>
+            <li class="nav-item admin-only">
+              <a class="nav-link" href="./ingresar_terapeuta.html">
+                <i class="bi bi-briefcase me-1"></i>Nuevo Terapeuta
+              </a>
+            </li>
+            <li class="nav-item admin-only">
+              <a class="nav-link active" aria-current="page" href="./nuevoAdministador.html">
+                <i class="bi bi-person-vcard me-1"></i>Nuevo Administrador
+              </a>
+            </li>
+          </ul>
+          <button class="btn btn-danger btn-cerrar-sesion ms-lg-3" onclick="cerrarSesion()">
+            <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="main-content" role="main">
+      <div class="container py-4">
+        <div class="formulario-contenedor">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">
+              <i class="bi bi-person-plus me-2"></i>Registrar administradores
+            </h2>
+            <a
+              href="./Lista_de_espera.html"
+              class="btn btn-outline-secondary btn-volver"
+              aria-label="Volver a lista de espera"
+            >
+              <i class="bi bi-arrow-left"></i> Volver
+            </a>
+          </div>
+
+          <div class="card shadow floating-form mb-5">
+            <div class="card-header bg-success text-white banner-one">
+              <h3 class="mb-0">
+                <i class="bi bi-person-plus me-2"></i>Nuevo Administrador
+              </h3>
+            </div>
+            <div class="card-body">
+              <!-- Contenedor para mensajes -->
+              <div id="message-container"></div>
+
+              <!-- Formulario de registro -->
+              <form id="registronuevoadministrador" novalidate>
+                <div class="row g-3">
+                  <!-- Columna Izquierda -->
+                  <div class="col-md-6">
+                    <!-- Nombre -->
+                    <div class="mb-3 campo-formulario">
+                      <label class="form-label">Nombre*</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="nombre"
+                        name="nombre"
+                        pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$"
+                        required
+                      />
+                      <div class="invalid-feedback">
+                        Por favor ingrese el nombre
+                      </div>
+                    </div>
+
+                    <!-- Correo Electrónico -->
+                    <div class="mb-3 campo-formulario">
+                      <label class="form-label">Correo Electrónico*</label>
+                      <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        required
+                      />
+                      <div class="invalid-feedback">
+                        Por favor ingrese un correo válido
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Columna Derecha -->
+                  <div class="col-md-6">
+                  <!-- Rol fijo -->
+                  <div class="mb-3 campo-formulario">
+                    <label class="form-label">Rol*</label>
+                    <!-- Muestra “admin” pero no deja cambiarlo -->
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="rolDisplay"
+                    value="admin"
+                    disabled
+                  />
+                  <!-- Campo oculto que realmente envía “admin” al backend -->
+                  <input
+                    type="hidden"
+                    id="rol"
+                    name="rol"
+                    value="admin"
+                  />
+                  </div> <!-- Cierra campo-formulario -->
+                </div> <!-- Cierra Columna Derecha -->
+
+                <!-- Botones -->
+                <div class="col-12 text-end mt-4 mb-2">
+                  <button
+                    type="reset"
+                    class="btn btn-secondary me-2 btn-limpiar"
+                  >
+                    <i class="bi bi-eraser"></i> Limpiar
+                  </button>
+                  <button type="submit" class="btn btn-success px-4">
+                    <i class="bi bi-save"></i> Registrar Administrador
+                  </button>
+                </div>
+              </div> <!-- Cierra row g-3 -->
+              </form>
+            </div>
+          </div>
+          <!-- Modal Ficha del Administrador -->
+          <div
+            class="modal fade"
+            id="modalFichaAdmin"
+            tabindex="-1"
+            aria-labelledby="modalFichaAdminLabel"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title" id="modalFichaAdminLabel">
+                    Ficha del Administrador
+                  </h5>
+                  <button
+                    type="button"
+                    id="editAdminBtn"
+                    class="btn btn-sm btn-outline-primary btn-editar"
+                  >
+                    <i class="bi bi-pencil"></i> Editar
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Cerrar"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <div
+                    id="modalAdminMessage"
+                    class="alert alert-danger d-none"
+                    role="alert"
+                  ></div>
+                  <p>
+                    <strong>Nombre:</strong> <span id="fichaAdminNombre"></span>
+                  </p>
+                  <p>
+                    <strong>Correo:</strong> <span id="fichaAdminEmail"></span>
+                  </p>
+                  <p><strong>Rol:</strong> <span id="fichaAdminRol"></span></p>
+                </div>
+                <div class="modal-footer">
+                  <button
+                    type="button"
+                    id="cancelAdminBtn"
+                    class="btn btn-danger d-none btn-cancelar"
+                  >
+                    Cancelar
+                  </button>
+                  <button
+                    type="button"
+                    id="saveAdminBtn"
+                    class="btn btn-primary d-none btn-guardar"
+                  >
+                    Guardar
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-secondary btn-cerrar"
+                    data-bs-dismiss="modal"
+                  >
+                    Cerrar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Listado de administradores actuales -->
+          <hr />
+          <h3 class="mb-3">Administradores actuales</h3>
+          <div id="adminListMessage" class="alert d-none" role="alert"></div>
+          <div class="table-responsive">
+            <table class="table table-striped" id="admins-table">
+              <thead>
+                <tr>
+                  <th scope="col">Nombre</th>
+                  <th scope="col">Correo</th>
+                  <th scope="col">Rol</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- Aquí inyectarás cada <tr> con JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal de confirmación -->
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content rounded-4 shadow">
+      <div class="modal-header border-0 bg-danger text-white rounded-top-4">
+        <h5 class="modal-title">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>Atención
+        </h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body py-4">
+        <p id="confirmMessage" class="mb-0"><!-- Mensaje dinámico --></p>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-secondary px-4 rounded-pill" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" id="confirmOk" class="btn btn-danger px-4 rounded-pill">Aceptar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+    <!-- Portfolio Badge -->
+    <div class="portfolio-badge">
+        <i class="bi bi-info-circle-fill me-1"></i> Demo
+    </div>
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./Backend/storage.js"></script>
+    <script src="script.js"></script>
+    <script src="./Backend/ingresar_admin.js"></script>
+  </body>
+</html>

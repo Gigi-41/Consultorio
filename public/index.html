@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Consultorio Psicológico | Demo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fuentes Premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet" />
+  
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  
+  <link rel="icon" type="image/png" href="./assets/psicologia.png" />
+  <link rel="stylesheet" href="./Frontend/index.css" />
+</head>
+
+<body>
+  <!-- Fondo con Gradiente Dinámico -->
+  <div class="bg-gradient"></div>
+
+  <!-- Spinner de carga -->
+  <div id="loadingSpinner" style="display: none;">
+    <div class="spinner-content">
+        <div class="loading-bar"></div>
+        <p>Iniciando Experiencia...</p>
+    </div>
+  </div>
+
+  <main class="login-container">
+    <section class="glass-card animate-fade-in">
+      <header class="card-header">
+        <div class="logo-circle">
+            <i class="fa-solid fa-brain"></i>
+        </div>
+        <h1>Bienvenido</h1>
+        <p class="subtitle">Sistema de Gestión de Fila de Espera</p>
+      </header>
+
+      <!-- Contenedor de error -->
+      <div id="error-message" role="alert" aria-live="assertive"></div>
+
+      <div class="auth-section">
+        <p class="info-text">Explora la plataforma como administrador para ver todas las funcionalidades.</p>
+        
+        <button id="btnDemo" class="btn-premium">
+            <i class="bi bi-rocket-takeoff-fill me-2"></i>
+            Acceso Demo (Admin)
+        </button>
+
+        <div class="footer-note">
+            <p>Este es un proyecto de portafolio.<br>Los datos se guardan localmente en tu navegador.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Script principal -->
+  <script src="./Backend/storage.js"></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

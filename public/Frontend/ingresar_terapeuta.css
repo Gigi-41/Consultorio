@@ -1,0 +1,24 @@
+:root {
+  --color-secundario: #007b99;
+}
+ /* banner-one removed to use common styles */
+
+  body {
+    background: #f8fafc url('/assets/Fondo.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+  }
+  
+  /* Sidebar and content styles kept */
+
+  /* Responsividad */
+  @media (max-width: 768px) {
+    .formulario-contenedor {
+      padding: 1rem;
+      margin: 1rem;
+    }
+    
+    .main-content {
+      padding: 15px;
+    }
+  }

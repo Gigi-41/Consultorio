@@ -1,0 +1,20 @@
+{
+  "name": "consultorio-psicologico-portfolio",
+  "version": "1.0.0",
+  "description": "Portafolio: Sistema de gestión de consultorio psicológico (Static Demo)",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve public"
+  },
+  "keywords": [
+    "portfolio",
+    "psychology",
+    "waiting-list",
+    "vanilla-js"
+  ],
+  "author": "Dilan",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}
